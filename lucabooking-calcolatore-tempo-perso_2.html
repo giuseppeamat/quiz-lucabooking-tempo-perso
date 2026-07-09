@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto tempo perdi ogni settimana con WhatsApp e promemoria? | LucaBooking</title>
+<meta name="description" content="Scopri in 30 secondi quanti minuti perdi ogni settimana tra conferme, promemoria, spostamenti e clienti da recuperare. Più 10 messaggi pronti da usare subito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --bg-warm:#F3ECE2;
+    --ink:#241F1C;
+    --ink-soft:#4A4339;
+    --coral:#D6553C;
+    --coral-deep:#B8432C;
+    --sage:#1F6F5C;
+    --sage-soft:#E8F0EC;
+    --tortora:#8A8078;
+    --line:#E3DACB;
+    --paper:#FFFFFF;
+    --shadow: 0 1px 2px rgba(36,31,28,0.04), 0 8px 24px rgba(36,31,28,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+    margin:0;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .wrap-narrow{max-width:760px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;border:none;background:none;}
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--coral);}
+  .topbar-note{font-size:13px;color:var(--tortora);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 56px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--coral-deep);font-weight:700;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral);}
+  .hero h1{font-size:46px;font-style:italic;font-weight:500;}
+  .hero h1 em{font-style:normal;font-weight:700;color:var(--coral-deep);}
+  .hero p.sub{font-size:18px;color:var(--ink-soft);margin-top:20px;line-height:1.55;max-width:480px;}
+  .hero-cta{margin-top:32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink);color:var(--bg);padding:16px 28px;border-radius:99px;
+    font-weight:600;font-size:15.5px;display:inline-flex;align-items:center;gap:10px;
+    box-shadow:var(--shadow);transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary:hover{background:var(--coral-deep);transform:translateY(-1px);}
+  .hero-microcopy{font-size:13px;color:var(--tortora);}
+
+  /* ticker card */
+  .ticker-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:0;overflow:hidden;
+  }
+  .ticker-head{
+    padding:16px 20px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;background:var(--bg-warm);
+  }
+  .ticker-head .who{width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+  .ticker-head .meta{font-size:13px;}
+  .ticker-head .meta b{display:block;font-size:14px;}
+  .ticker-head .meta span{color:var(--tortora);}
+  .ticker-body{padding:18px 20px;min-height:260px;display:flex;flex-direction:column;gap:10px;}
+  .tick-msg{
+    font-size:13.5px;padding:10px 14px;border-radius:12px;max-width:88%;line-height:1.4;
+    opacity:0;transform:translateY(6px);animation:rise .45s ease forwards;
+  }
+  .tick-msg.in{background:var(--bg-warm);align-self:flex-start;border-bottom-left-radius:3px;}
+  .tick-msg.out{background:var(--sage-soft);align-self:flex-end;border-bottom-right-radius:3px;color:#155142;}
+  .tick-msg.sys{align-self:center;font-size:11.5px;color:var(--tortora);background:none;padding:2px 0;}
+  @keyframes rise{to{opacity:1;transform:translateY(0);}}
+  .ticker-footer{padding:12px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--tortora);text-align:center;background:var(--bg-warm);}
+
+  /* ---------- PROBLEMA ---------- */
+  .problem{padding:64px 0;border-top:1px solid var(--line);}
+  .problem-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:start;}
+  .problem h2{font-size:32px;font-style:italic;font-weight:500;max-width:380px;}
+  .problem-list{display:flex;flex-direction:column;gap:0;}
+  .problem-row{
+    display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .problem-row:first-child{border-top:1px solid var(--line);}
+  .problem-row .num{font-family:'Space Mono',monospace;font-size:13px;color:var(--coral-deep);width:24px;flex-shrink:0;}
+  .problem-row p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.5;}
+  .problem-row p b{color:var(--ink);font-weight:600;}
+  .problem-callout{
+    margin-top:28px;background:var(--ink);color:var(--bg);padding:22px 24px;border-radius:16px;
+    font-size:15.5px;line-height:1.55;font-style:italic;font-family:'Fraunces',serif;
+  }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc-section{padding:72px 0 88px;border-top:1px solid var(--line);background:var(--bg-warm);}
+  .calc-head{text-align:center;max-width:600px;margin:0 auto 40px;}
+  .calc-head .eyebrow{justify-content:center;}
+  .calc-head h2{font-size:34px;font-style:italic;font-weight:500;}
+  .calc-head p{color:var(--ink-soft);font-size:16px;margin-top:14px;line-height:1.55;}
+
+  .calc-panel{
+    background:var(--paper);border-radius:24px;border:1px solid var(--line);
+    box-shadow:var(--shadow);padding:8px;
+  }
+  .calc-inner{padding:36px 40px;}
+  .q-block{padding:26px 0;border-bottom:1px solid var(--line);}
+  .q-block:first-child{padding-top:4px;}
+  .q-block:last-child{border-bottom:none;padding-bottom:8px;}
+  .q-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;}
+  .q-label{font-size:15.5px;font-weight:600;}
+  .q-label .q-sub{display:block;font-weight:400;font-size:13px;color:var(--tortora);margin-top:3px;}
+  .q-value{
+    font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--coral-deep);
+    background:var(--sage-soft);padding:4px 12px;border-radius:99px;white-space:nowrap;
+  }
+  .q-value.sage{background:var(--sage-soft);color:var(--sage);}
+  input[type=range]{
+    width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;
+    background:var(--line);outline:none;margin-top:4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--coral);
+    border:4px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;margin-top:-1px;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:24px;height:24px;border-radius:50%;background:var(--coral);border:4px solid var(--paper);
+    box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;
+  }
+  .q-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tortora);margin-top:8px;}
+
+  .calc-btn-row{padding:28px 40px 36px;}
+  .btn-calc{
+    width:100%;background:var(--coral);color:#fff;padding:18px 0;border-radius:14px;
+    font-weight:700;font-size:16px;letter-spacing:.01em;box-shadow:var(--shadow);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn-calc:hover{background:var(--coral-deep);transform:translateY(-1px);}
+
+  /* ---------- RESULT (RECEIPT) ---------- */
+  #result-wrap{display:none;padding:0 40px 44px;}
+  .receipt{
+    background:#FFFFFF;
+    border:1px dashed var(--line);
+    border-radius:4px;
+    max-width:380px;margin:0 auto;
+    padding:28px 26px 8px;
+    font-family:'Space Mono',monospace;
+    position:relative;
+    box-shadow:0 14px 40px rgba(36,31,28,0.10);
+  }
+  .receipt::before, .receipt::after{
+    content:"";position:absolute;left:0;right:0;height:10px;
+    background:
+      radial-gradient(circle at 8px 5px, transparent 5px, #fff 5.5px) repeat-x left top/16px 10px;
+  }
+  .receipt::before{top:-1px;}
+  .receipt::after{bottom:-1px;transform:rotate(180deg);}
+  .receipt-title{text-align:center;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;}
+  .receipt-sub{text-align:center;font-size:11px;color:var(--tortora);margin-bottom:18px;}
+  .receipt-line{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px dotted var(--line);}
+  .receipt-line span:first-child{color:var(--ink-soft);}
+  .receipt-line span:last-child{font-weight:700;}
+  .receipt-total{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:16px 0 18px;margin-top:6px;border-top:2px solid var(--ink);
+  }
+  .receipt-total span:first-child{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .receipt-total span:last-child{font-size:26px;font-weight:700;color:var(--coral-deep);}
+  .receipt-foot{text-align:center;font-size:10.5px;color:var(--tortora);padding-bottom:14px;letter-spacing:.04em;}
+
+  .result-caption{
+    text-align:center;max-width:480px;margin:26px auto 0;font-size:16px;
+    font-family:'Fraunces',serif;font-style:italic;color:var(--ink-soft);line-height:1.5;
+  }
+  .result-caption b{font-style:normal;color:var(--ink);}
+
+  .reveal-box{
+    max-width:520px;margin:32px auto 0;background:var(--sage-soft);border:1px solid #cfe3da;
+    border-radius:18px;padding:26px 28px;text-align:center;
+  }
+  .reveal-box h3{font-size:19px;font-style:italic;font-weight:600;}
+  .reveal-box p{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .lead-form{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .lead-form input{
+    flex:1;min-width:180px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);
+    font-family:'Inter',sans-serif;font-size:14.5px;background:#fff;
+  }
+  .lead-form input:focus{outline:2px solid var(--sage);outline-offset:1px;}
+  .btn-unlock{
+    background:var(--sage);color:#fff;padding:14px 22px;border-radius:11px;font-weight:700;font-size:14.5px;
+    white-space:nowrap;transition:background .15s ease;
+  }
+  .btn-unlock:hover{background:#175748;}
+  .lead-microcopy{font-size:11.5px;color:var(--tortora);margin-top:10px;}
+
+  /* ---------- GUIDE (10 messaggi) ---------- */
+  #guide-wrap{display:none;padding:80px 0;border-top:1px solid var(--line);}
+  .guide-head{text-align:center;max-width:600px;margin:0 auto 44px;}
+  .guide-head h2{font-size:32px;font-style:italic;font-weight:500;}
+  .guide-head p{color:var(--ink-soft);margin-top:12px;font-size:15.5px;}
+  .msg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .msg-card{
+    background:var(--bg-warm);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;
+  }
+  .msg-card .tag{
+    display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--coral-deep);background:#fff;padding:4px 10px;border-radius:99px;margin-bottom:12px;
+  }
+  .msg-card p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;}
+  .msg-card p i{color:var(--ink);font-style:normal;font-weight:500;}
+  .guide-cta{text-align:center;margin-top:44px;}
+  .btn-download{
+    background:var(--ink);color:#fff;padding:16px 30px;border-radius:99px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:10px;box-shadow:var(--shadow);
+  }
+  .btn-download:hover{background:var(--coral-deep);}
+
+  /* ---------- WHY LUCABOOKING ---------- */
+  .why{padding:80px 0;border-top:1px solid var(--line);background:var(--bg-warm);}
+  .why-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:center;}
+  .why h2{font-size:32px;font-style:italic;font-weight:500;max-width:380px;}
+  .why p.lead{color:var(--ink-soft);font-size:15.5px;margin-top:16px;line-height:1.6;}
+  .why-cards{display:flex;flex-direction:column;gap:14px;}
+  .why-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .why-card .ic{
+    width:38px;height:38px;border-radius:10px;background:var(--sage-soft);color:var(--sage);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;font-weight:700;
+  }
+  .why-card h4{font-size:15px;font-weight:700;margin:0 0 4px;}
+  .why-card p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{padding:80px 0;text-align:center;border-top:1px solid var(--line);}
+  .final h2{font-size:34px;font-style:italic;font-weight:500;max-width:560px;margin:0 auto;}
+  .final p{color:var(--ink-soft);margin-top:16px;font-size:15.5px;}
+  .final-badges{display:flex;justify-content:center;gap:22px;margin-top:28px;font-size:12.5px;color:var(--tortora);flex-wrap:wrap;}
+  .final-badges span{display:flex;align-items:center;gap:6px;}
+  .final-badges span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral);}
+
+  footer{padding:28px 0;text-align:center;font-size:12.5px;color:var(--tortora);border-top:1px solid var(--line);}
+
+  @media (max-width:860px){
+    .hero-grid,.problem-grid,.why-grid{grid-template-columns:1fr;}
+    .hero{padding:48px 0 40px;}
+    .hero h1{font-size:34px;}
+    .calc-inner{padding:28px 22px;}
+    .calc-btn-row{padding:0 22px 28px;}
+    #result-wrap{padding:0 22px 36px;}
+    .msg-grid{grid-template-columns:1fr;}
+    .lead-form{flex-direction:column;}
+    .btn-unlock{width:100%;}
+    .problem h2,.why h2{max-width:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot"></span> LucaBooking</div>
+    <div class="topbar-note">Calcolatore gratuito · 30 secondi</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Per titolari di saloni e centri estetici</div>
+      <h1>Quanto tempo perdi ogni settimana<br>a scrivere alle <em>tue clienti?</em></h1>
+      <p class="sub">Rispondi a 4 domande veloci e scopri quanti minuti se ne vanno tra conferme, promemoria, spostamenti e clienti da recuperare. In fondo, 10 messaggi pronti da usare subito su WhatsApp.</p>
+      <div class="hero-cta">
+        <a href="#calcolatore" class="btn-primary">Calcola il tempo che stai perdendo →</a>
+      </div>
+      <div class="hero-microcopy" style="margin-top:14px;">Nessuna registrazione richiesta per vedere il risultato.</div>
+    </div>
+
+    <div class="ticker-card">
+      <div class="ticker-head">
+        <div class="who">G</div>
+        <div class="meta"><b>Giulia</b><span>sta scrivendo dal salone…</span></div>
+      </div>
+      <div class="ticker-body" id="tickerBody"></div>
+      <div class="ticker-footer">Una mattina qualsiasi, tra un taglio e una piega.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problem">
+  <div class="wrap problem-grid">
+    <div>
+      <h2>Ogni messaggio sembra veloce. Il problema è che sono tanti.</h2>
+    </div>
+    <div>
+      <div class="problem-list">
+        <div class="problem-row"><span class="num">01</span><p><b>Confermare un appuntamento</b> sembra una cosa da 30 secondi — finché non lo fai 20 volte a settimana.</p></div>
+        <div class="problem-row"><span class="num">02</span><p><b>Rispondere a chi vuole spostare</b> l'orario richiede un avanti e indietro che si mangia minuti, non secondi.</p></div>
+        <div class="problem-row"><span class="num">03</span><p><b>Ricordarsi chi richiamare</b> — la cliente del colore che non si vede da due mesi — è un pensiero che ti porti dietro tutto il giorno.</p></div>
+        <div class="problem-row"><span class="num">04</span><p><b>Tenere d'occhio i buchi in agenda</b> e provare a riempirli all'ultimo è tempo che non stai usando per lavorare.</p></div>
+      </div>
+      <div class="problem-callout">"Non è il singolo messaggio che ti fa perdere tempo. È il fatto che devi ricordarti tutto, ogni giorno, mentre stai già lavorando con le clienti."</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCOLATORE -->
+<section class="calc-section" id="calcolatore">
+  <div class="wrap">
+    <div class="calc-head">
+      <div class="eyebrow">Il calcolatore</div>
+      <h2>Scopri quanto tempo se ne va davvero</h2>
+      <p>Sposta gli slider su numeri realistici per il tuo salone. Nessun dato viene salvato finché non lo decidi tu.</p>
+    </div>
+
+    <div class="calc-panel">
+      <div class="calc-inner">
+
+        <div class="q-block">
+          <div class="q-top">
+            <div class="q-label">Quanti appuntamenti gestisci a settimana?<span class="q-sub">Tra tutti gli operatori del salone</span></div>
+            <div class="q-value" id="val-app">35</div>
+          </div>
+          <input type="range" id="sl-app" min="5" max="120" value="35" step="1">
+          <div class="q-scale"><span>5</span><span>120+</span></div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-top">
+            <div class="q-label">Quante conferme/promemoria mandi a mano?<span class="q-sub">Messaggi WhatsApp o SMS che scrivi tu, ogni settimana</span></div>
+            <div class="q-value" id="val-conf">20</div>
+          </div>
+          <input type="range" id="sl-conf" min="0" max="100" value="20" step="1">
+          <div class="q-scale"><span>0</span><span>100+</span></div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-top">
+            <div class="q-label">Quanti spostamenti ricevi su WhatsApp?<span class="q-sub">Clienti che chiedono di cambiare data o orario</span></div>
+            <div class="q-value sage" id="val-spo">8</div>
+          </div>
+          <input type="range" id="sl-spo" min="0" max="40" value="8" step="1">
+          <div class="q-scale"><span>0</span><span>40+</span></div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-top">
+            <div class="q-label">Quante clienti dovresti ricontattare?<span class="q-sub">Clienti "sparite" che andrebbero richiamate ogni settimana</span></div>
+            <div class="q-value sage" id="val-rec">6</div>
+          </div>
+          <input type="range" id="sl-rec" min="0" max="30" value="6" step="1">
+          <div class="q-scale"><span>0</span><span>30+</span></div>
+        </div>
+
+      </div>
+
+      <div class="calc-btn-row">
+        <button class="btn-calc" id="btnCalc">Calcola il tempo che perdo →</button>
+      </div>
+
+      <div id="result-wrap">
+        <div class="receipt">
+          <div class="receipt-title">Scontrino del tempo perso</div>
+          <div class="receipt-sub" id="receiptDate">Settimana tipo del tuo salone</div>
+          <div class="receipt-line"><span>Conferme appuntamenti</span><span id="r-conf">—</span></div>
+          <div class="receipt-line"><span>Gestione spostamenti</span><span id="r-spo">—</span></div>
+          <div class="receipt-line"><span>Recupero clienti</span><span id="r-rec">—</span></div>
+          <div class="receipt-line"><span>Promemoria pre-appuntamento</span><span id="r-prom">—</span></div>
+          <div class="receipt-total"><span>Totale a settimana</span><span id="r-tot" class="mono">—</span></div>
+          <div class="receipt-foot">≈ <span id="r-anno">—</span> all'anno · grazie, torni a trovarci</div>
+        </div>
+
+        <p class="result-caption" id="resultCaption"></p>
+
+        <div class="reveal-box">
+          <h3>Ricevi anche 10 messaggi pronti per WhatsApp</h3>
+          <p>Conferme, promemoria, recupero clienti e riempimento buchi in agenda. Copia, incolla, manda. Te li inviamo anche per email.</p>
+          <form class="lead-form" id="leadForm" onsubmit="return false;">
+            <input type="text" id="leadName" placeholder="Il tuo nome" required>
+            <input type="email" id="leadEmail" placeholder="La tua email" required>
+            <button class="btn-unlock" id="btnUnlock" type="submit">Sblocca i 10 messaggi</button>
+          </form>
+          <div class="lead-microcopy">Niente spam. Solo la guida e, se vuoi, due idee per il tuo salone.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GUIDA 10 MESSAGGI -->
+<section id="guide-wrap">
+  <div class="wrap-narrow">
+    <div class="guide-head">
+      <div class="eyebrow" style="justify-content:center;">La tua mini guida</div>
+      <h2>10 messaggi pronti da usare subito</h2>
+      <p>Copiali, personalizzali con il nome della cliente e il servizio, e mandali da WhatsApp Business. Funzionano da subito, anche senza nessun software.</p>
+    </div>
+
+    <div class="msg-grid">
+      <div class="msg-card">
+        <span class="tag">Conferma</span>
+        <p>"Ciao <i>[nome]</i>, confermiamo il tuo appuntamento di <i>[giorno]</i> alle <i>[ora]</i> per <i>[servizio]</i>. Ti aspettiamo! 🌸"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Conferma</span>
+        <p>"Ciao <i>[nome]</i>! Tutto confermato per <i>[giorno]</i> alle <i>[ora]</i>. Se hai bisogno di spostare, scrivici qui ✍️"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Promemoria</span>
+        <p>"Ti aspettiamo domani alle <i>[ora]</i> per <i>[servizio]</i>. Se non riesci a venire, faccelo sapere così liberiamo il posto per un'altra cliente 🙏"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Promemoria</span>
+        <p>"Promemoria: il tuo appuntamento è tra 2 ore. Ci vediamo da noi alle <i>[ora]</i>!"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Spostamento</span>
+        <p>"Nessun problema <i>[nome]</i>! Ho due orari liberi <i>[giorno]</i>: alle <i>[ora1]</i> o alle <i>[ora2]</i>. Quale preferisci?"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Recupero cliente</span>
+        <p>"Ciao <i>[nome]</i>, è da un po' che non ci vediamo! Come vanno i capelli/la pelle? Se vuoi prenotare, sono qui 😊"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Recupero cliente</span>
+        <p>"Ti penso ogni tanto, <i>[nome]</i>! Questa settimana ho qualche orario libero se vuoi rifarti il taglio/trattamento."</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Riempi un buco</span>
+        <p>"Ciao <i>[nome]</i>, mi è appena liberato un posto <i>[giorno]</i> alle <i>[ora]</i>. Ti andrebbe di anticipare il tuo appuntamento?"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Riempi un buco</span>
+        <p>"Ho un'ora libera oggi pomeriggio alle <i>[ora]</i>. Se ti va di passare per <i>[servizio]</i>, fammi un fischio!"</p>
+      </div>
+      <div class="msg-card">
+        <span class="tag">Dopo il trattamento</span>
+        <p>"Grazie per essere passata <i>[nome]</i>! Se vuoi prenotare già il prossimo appuntamento, scrivimi quando preferisci tornare."</p>
+      </div>
+    </div>
+
+    <div class="guide-cta">
+      <a href="#" class="btn-download" id="btnDownload">Scarica la guida in PDF ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- PERCHÉ LUCABOOKING -->
+<section class="why">
+  <div class="wrap why-grid">
+    <div>
+      <div class="eyebrow">Perché LucaBooking</div>
+      <h2>Questi messaggi li puoi anche non scrivere più tu.</h2>
+      <p class="lead">Con LucaBooking non devi ricordarti tutto a mano: Luca invia promemoria, gestisce conferme, ti avvisa quando una cliente non si vede da troppo e mantiene l'agenda più ordinata — mentre tu lavori con chi hai davanti.</p>
+    </div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="ic">✓</div>
+        <div><h4>Conferme automatiche su WhatsApp</h4><p>Ogni prenotazione si confirma da sola, appena arriva.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="ic">↻</div>
+        <div><h4>Promemoria 24 ore prima</h4><p>Le disdette arrivano in anticipo: il buco lo riempi tu, non lo scopri.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="ic">★</div>
+        <div><h4>Ti avvisa chi devi richiamare</h4><p>Luca monitora l'agenda e ti segnala le clienti da troppo tempo assenti.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Il tuo salone merita qualcuno che lavora per te. 24 ore su 24.</h2>
+    <p>Prenota una demo gratuita di 45 minuti. Ti mostriamo esattamente cosa fa LucaBooking nel tuo salone.</p>
+    <a href="https://calendly.com/assistenza-lucabooking/demo-gratuita" class="btn-primary" style="margin-top:24px;display:inline-flex;">Prenota la tua demo gratuita →</a>
+    <div class="final-badges">
+      <span>30 giorni soddisfatti o rimborsati</span>
+      <span>Zero commissioni</span>
+      <span>Zero vincoli</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 LucaBooking. Tutti i diritti riservati. P.IVA 04806450401
+</footer>
+
+<script>
+  // ---------- TICKER ANIMATION ----------
+  const tickerMessages = [
+    {type:'in', text:"Ciao, posso spostare l'appuntamento di giovedì?"},
+    {type:'out', text:'Certo! Ho le 15:30 o le 17:00, quale preferisci?'},
+    {type:'sys', text:'⏱ 2 min dopo'},
+    {type:'in', text:'Confermo per sabato alle 10, giusto?'},
+    {type:'out', text:'Esatto! Ti aspettiamo 🌸'},
+    {type:'sys', text:'⏱ squilla il telefono'},
+    {type:'in', text:'Salve, vorrei prenotare una piega per oggi'},
+    {type:'out', text:'Le va bene alle 16:00?'},
+  ];
+  const tickerBody = document.getElementById('tickerBody');
+  let ti = 0;
+  function pushTick(){
+    if(ti >= tickerMessages.length){
+      tickerBody.innerHTML = '';
+      ti = 0;
+    }
+    const m = tickerMessages[ti];
+    const el = document.createElement('div');
+    el.className = 'tick-msg ' + m.type;
+    el.textContent = m.text;
+    tickerBody.appendChild(el);
+    while(tickerBody.children.length > 5){ tickerBody.removeChild(tickerBody.firstChild); }
+    tickerBody.scrollTop = tickerBody.scrollHeight;
+    ti++;
+  }
+  pushTick();
+  setInterval(pushTick, 1500);
+
+  // ---------- SLIDERS ----------
+  const sliders = [
+    {id:'sl-app', val:'val-app'},
+    {id:'sl-conf', val:'val-conf'},
+    {id:'sl-spo', val:'val-spo'},
+    {id:'sl-rec', val:'val-rec'},
+  ];
+  sliders.forEach(s=>{
+    const slider = document.getElementById(s.id);
+    const out = document.getElementById(s.val);
+    slider.addEventListener('input', ()=>{ out.textContent = slider.value; });
+  });
+
+  // ---------- CALCULATION ----------
+  // Tempi medi calibrati (non uniformi): ogni attività ha un costo diverso
+  // perché alcune richiedono solo un invio, altre un vero scambio di messaggi.
+  const TIME = {
+    confirmMin: 1.0,    // confermare un appuntamento: messaggio rapido
+    moveMin: 4.5,       // gestire uno spostamento: avanti e indietro
+    recoverMin: 3.5,    // ricontattare una cliente: messaggio pensato + risposta
+    reminderMin: 0.8,   // promemoria per appuntamento (1 a testa, derivato da appuntamenti/settimana)
+  };
+
+  function fmtMin(totalMin){
+    const h = Math.floor(totalMin/60);
+    const m = Math.round(totalMin%60);
+    if(h<=0) return m + ' min';
+    if(m===0) return h + ' h';
+    return h + ' h ' + m + ' min';
+  }
+
+  document.getElementById('btnCalc').addEventListener('click', ()=>{
+    const appts = parseInt(document.getElementById('sl-app').value,10);
+    const conf  = parseInt(document.getElementById('sl-conf').value,10);
+    const spo   = parseInt(document.getElementById('sl-spo').value,10);
+    const rec   = parseInt(document.getElementById('sl-rec').value,10);
+
+    const confTime  = conf * TIME.confirmMin;
+    const spoTime   = spo * TIME.moveMin;
+    const recTime   = rec * TIME.recoverMin;
+    const promTime  = appts * TIME.reminderMin;
+
+    const totalWeek = confTime + spoTime + recTime + promTime;
+    const totalYear = totalWeek * 50; // ~50 settimane lavorative
+
+    document.getElementById('r-conf').textContent = fmtMin(confTime);
+    document.getElementById('r-spo').textContent  = fmtMin(spoTime);
+    document.getElementById('r-rec').textContent  = fmtMin(recTime);
+    document.getElementById('r-prom').textContent = fmtMin(promTime);
+    document.getElementById('r-tot').textContent  = fmtMin(totalWeek);
+    document.getElementById('r-anno').textContent = fmtMin(totalYear).replace(' min','m').replace(' h','h') ;
+
+    const totalHoursYear = Math.round(totalYear/60);
+    document.getElementById('r-anno').textContent = totalHoursYear + ' ore/anno';
+
+    const d = new Date();
+    document.getElementById('receiptDate').textContent = 'Stima per il tuo salone · ' + d.toLocaleDateString('it-IT', {day:'2-digit', month:'long', year:'numeric'});
+
+    const capt = document.getElementById('resultCaption');
+    capt.innerHTML = 'Nel tuo salone potresti perdere circa <b>' + fmtMin(totalWeek) + ' a settimana</b> solo per gestire messaggi, conferme e promemoria.';
+
+    document.getElementById('result-wrap').style.display = 'block';
+    document.getElementById('result-wrap').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // ---------- LEAD FORM -> UNLOCK GUIDE ----------
+  document.getElementById('leadForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('leadName').value.trim();
+    const email = document.getElementById('leadEmail').value.trim();
+    if(!name || !email) return;
+
+    // Qui andrebbe l'invio reale a CRM/email marketing (es. webhook, Make, Zapier, ecc.)
+    // fetch('https://il-tuo-endpoint.it/lead', { method:'POST', body: JSON.stringify({name, email, source:'lead-magnet-tempo'}) });
+
+    document.getElementById('guide-wrap').style.display = 'block';
+    document.getElementById('guide-wrap').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('btnDownload').addEventListener('click', (e)=>{
+    e.preventDefault();
+    window.print();
+  });
+</script>
+</body>
+</html>
